@@ -95,56 +95,36 @@ export async function POST(req) {
     }
 
     const safeName = escapeHtml(name);
-    const safeEmail = escapeHtml(email);
-    const safePhone = escapeHtml(phone || "-");
     const safeDate = escapeHtml(eventDate);
     const safeLocation = escapeHtml(location || "-");
     const safeStartTime = escapeHtml(eventStartTime || "-");
     const safeEndTime = escapeHtml(eventEndTime || "-");
-    const safeBookingPath = escapeHtml(bookingPath || "recommend");
-    const safeRequestedArtistName = escapeHtml(requestedArtistName || "-");
-    const safeEventType = escapeHtml(eventType || "-");
-    const safePerformanceFormat = escapeHtml(performanceFormat || "-");
-    const safeDetails = escapeHtml(details || "-").replace(/\n/g, "<br>");
-    const safeBookingCode = escapeHtml(intake.booking_code || "Recorded in Avantiqo");
-
+    // Avantiqo is the sole owner-notification sender; only customer receipts remain here.
+    if (intake.idempotent === true) {
+      return Response.json({
+        success: true,
+        inquiry_id: intake.inquiry_id,
+        booking_code: intake.booking_code,
+        idempotent: true,
+      });
+    }
     let mailNotificationsSent = false;
     try {
-    const ownerSent = await sendOwnedBookingEmail({
-      to: "cole@coleley.com",
-      subject: `New Booking Request - ${name}`,
-      html: `
-        <h2>New Booking Request</h2>
-        <p><b>Avantiqo:</b> ${safeBookingCode}</p>
-        <p><b>Name:</b> ${safeName}</p>
-        <p><b>Email:</b> ${safeEmail}</p>
-        <p><b>Phone:</b> ${safePhone}</p>
-        <p><b>Date:</b> ${safeDate}</p>
-        <p><b>Location:</b> ${safeLocation}</p>
-        <p><b>Preferred time:</b> ${safeStartTime} – ${safeEndTime}</p>
-        <p><b>Booking path:</b> ${safeBookingPath}</p>
-        <p><b>Preferred artist:</b> ${safeRequestedArtistName}</p>
-        <p><b>Event type:</b> ${safeEventType}</p>
-        <p><b>Performance format:</b> ${safePerformanceFormat}</p>
-        <p><b>Details:</b><br>${safeDetails}</p>
-      `,
-    });
-
-    const guestSent = await sendOwnedBookingEmail({
-      to: email,
-      subject: "Booking Request Received",
-      html: `
-        <h2>Thank you ${safeName}</h2>
-        <p>Your booking request has been received.</p>
-        <p>We will get back to you shortly.</p>
-        <br/>
-        <p><b>Submitted Details:</b></p>
-        <p>Date: ${safeDate}</p>
-        <p>Location: ${safeLocation}</p>
-        <p>Preferred time: ${safeStartTime} – ${safeEndTime}</p>
-      `,
-    });
-    mailNotificationsSent = ownerSent && guestSent;
+      const guestSent = await sendOwnedBookingEmail({
+        to: email,
+        subject: "Booking Request Received",
+        html: `
+          <h2>Thank you ${safeName}</h2>
+          <p>Your booking request has been received.</p>
+          <p>We will get back to you shortly.</p>
+          <br/>
+          <p><b>Submitted Details:</b></p>
+          <p>Date: ${safeDate}</p>
+          <p>Location: ${safeLocation}</p>
+          <p>Preferred time: ${safeStartTime} – ${safeEndTime}</p>
+        `,
+      });
+      mailNotificationsSent = intake.notifications?.email === true && guestSent;
     } catch (mailError) {
       console.error("Owned SMTP booking notification failed", { message: mailError?.message });
     }
