@@ -5,7 +5,7 @@ import PublicBreadcrumbs from '../components/PublicBreadcrumbs'
 import PublicFaq from '../components/PublicFaq'
 
 export const metadata = {
-  title: 'Entertainment Agency Phuket | Artists, DJs, Bands & Event Music',
+  title: 'Entertainment Agency Phuket',
   description:
     'Cole Ley Co., Ltd. is a Phuket entertainment and artist agency connecting weddings, hotels, beach clubs, corporate events and private parties with singers, DJs, bands and specialist musicians.',
   alternates: { canonical: '/entertainment-agency-phuket' },

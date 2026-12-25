@@ -5,7 +5,7 @@ import PublicBreadcrumbs from '../components/PublicBreadcrumbs'
 import PublicFaq from '../components/PublicFaq'
 
 export const metadata = {
-  title: 'Corporate Entertainment Phuket | Live Music, Bands & Artists',
+  title: 'Corporate Entertainment Phuket',
   description:
     'Corporate entertainment in Phuket from Cole Ley Co., Ltd. Book Cole Ley, live singers, duos, trios, bands and custom artist lineups for gala dinners, launches, awards nights and company events.',
   alternates: { canonical: '/corporate-entertainment-phuket' },
