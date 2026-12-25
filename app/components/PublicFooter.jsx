@@ -39,6 +39,7 @@ export default function PublicFooter() {
             <Link href="/wedding-entertainment-phuket" className="hover:text-white transition">Wedding Entertainment Phuket</Link>
             <Link href="/entertainment-agency-phuket" className="hover:text-white transition">Entertainment Agency Phuket</Link>
             <Link href="/hotels-beach-clubs-phuket" className="hover:text-white transition">Hotels & Beach Clubs</Link>
+            <Link href="/event-entertainment-phuket" className="hover:text-white transition">Event Entertainment</Link>
             <Link href="/corporate-event-live-music-phuket" className="hover:text-white transition">Corporate Events</Link>
             <Link href="/private-party-live-music-phuket" className="hover:text-white transition">Private Parties</Link>
             <Link href="/about-cole-ley" className="hover:text-white transition">About Cole Ley</Link>

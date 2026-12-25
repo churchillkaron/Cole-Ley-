@@ -5,7 +5,7 @@ import PublicBreadcrumbs from '../components/PublicBreadcrumbs'
 import PublicFaq from '../components/PublicFaq'
 
 export const metadata = {
-  title: 'Wedding Entertainment Phuket | Singers, DJs, Bands & Musicians',
+  title: 'Wedding Entertainment Phuket',
   description:
     'Plan wedding entertainment in Phuket through Cole Ley Co., Ltd.: singers, DJs, bands, saxophone, violin and custom artist lineups for ceremony, cocktails, dinner and reception.',
   alternates: { canonical: '/wedding-entertainment-phuket' },

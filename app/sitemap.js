@@ -20,8 +20,9 @@ export default async function sitemap() {
   const lastModified = new Date('2026-10-04T00:00:00.000Z')
 
   return [
+    { url: baseUrl + '/event-entertainment-phuket', lastModified: new Date('2026-12-25'), changeFrequency: 'monthly', priority: 0.9 },
     {
-      url: baseUrl,
+      url: baseUrl + '/',
       lastModified,
       changeFrequency: 'weekly',
       priority: 1,
